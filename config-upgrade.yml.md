@@ -1,0 +1,15 @@
+The default upgrade.yml generated on 1.16.3
+```
+Upgrade:
+  # No upgrade needed at this time
+  Confirm: false
+  # DO NOT TOUCH, THIS WILL TRIGGER AN UPGRADE
+  Version: 421
+  Conversion:
+    # SET THIS ONLY TO TRUE IF UPGRADING FROM BEFORE 4.1.0
+    # THIS WILL TRIGGER A CONVERSION, WHICH MAY TAKE SOME TIME
+    # MAKE SURE TO BACKUP OLD BANK DATA
+    Old: false
+    # IF USING MYSQL ON THE OLD PLUGIN AND WISH TO KEEP USING MYSQL SET THIS TO TRUE
+    Mysql: false
+```
