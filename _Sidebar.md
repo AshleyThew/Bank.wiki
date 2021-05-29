@@ -1,5 +1,8 @@
 ### Bank Plugin
 
+Support:
+* [Discord](https://discord.gg/wkQ9pnG)
+
 Setup:
 * [Setup](https://github.com/AshleyThew/Bank/wiki/Setup)
 * [SaveType](https://github.com/AshleyThew/Bank/wiki/SaveType)
