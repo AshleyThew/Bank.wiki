@@ -1,14 +1,22 @@
-The default config.yml generated on 1.16.3
-```# Edit the plugin here
+Generated with bank v4.8.4-RELEASE
+```
+# Edit the plugin here
 Bank:
   Save:
     # SaveType of the plugin: SQLITE, MYSQL
     Type: SQLITE
+    Lock:
+      # Use time lock instead of traditional sql lock
+      # Make sure to set to the same value on each server!
+      Time: false
     Auto:
       # Enable Auto Save
       Enabled: true
       # Auto Save Timer (seconds)
       Timer: 600
+    Load:
+      # Delay load when joining the server if first load is unsuccessful (in ticks), -1 to disable
+      Delay: -1
     Item:
       # Auto Save when item deposited
       Deposit: false
@@ -32,22 +40,55 @@ Bank:
     Trashcan:
       # Enable the trashcan in the item gui
       Enabled: true
+      Blacklist:
+        # Enable the trashcan blacklist, requires the normal item blacklist to also be enabled
+        Enabled: false
+        # Blacklist mode (blacklist/whitelist)
+        Mode: BLACKLIST
     Tabs:
       # Enable the tabs in the item gui
       Enabled: true
       Permission:
         # Enable permissions for tabs: bank.tabs.<number>
         Enabled: false
+        # Combine permissions to calculate tabs (permissions.yml)
+        Combine: false
       # Default amount of item tabs
       Default: 9
+      # Maximum amount of item tabs
+      Max: 9
+      Size:
+        # Maximum amount of items able to be stored in a tab
+        Max: 2147483647
       Buy:
         # Enable buying of tabs
         Enabled: false
         # Cost for each new tabs
         Cost: 50
+        # Maximum amount of bought tabs
+        Max: 9
+      Rename:
+        # Enable tab renaming
+        Enabled: false
+        Cost:
+          # Money cost for renaming a tab
+          Money: 0
+          # Exp cost for renaming a tab
+          Exp: 0
+      Amount:
+        # Enable tab amount setting
+        Set: true
     Slots:
       # Default amount of item slots
       Default: 50
+      Merge:
+        # Enable merging of the same items in the bank
+        Enabled: false
+        # Set the max stack count for merged items
+        Max: 2147483647
+      Per:
+        # Enable slots per tab instead of overall
+        Tab: false
       Buy:
         Per:
           # Set bought slots unique to each tab
@@ -58,8 +99,21 @@ Bank:
         Cost: 50
         # Max amount of bought slots
         Max: 300
+      Locked:
+        # Enable locked slots
+        Enabled: false
+        # Enable click to buy locked slots (also requires buy enabled above)
+        Click: false
+      Permission:
+        # Combine permissions to calculate max slots (permissions.yml)
+        Combine: false
     Blacklist:
       # Enable item blacklist
+      Enabled: false
+      # Blacklist mode (blacklist/whitelist)
+      Mode: BLACKLIST
+    Default:
+      # Enable item defaults
       Enabled: false
   Pin:
     # Enable bank pin
@@ -69,11 +123,33 @@ Bank:
     Enabled: true
     # Set bank mode to exp only
     Only: false
+    Default:
+      # Enabled default exp
+      Enabled: false
+      # Default amount of exp to give new banks
+      Amount: 0.0
     Format:
       # Format exp in messages
       Enabled: true
+      # Format exp in thousands eg 300K
+      Thousands: false
+      # Format exp in display
+      Normal: '%,.2f'
+      # Format exp rounded in display
+      Round: '%,.0f'
     # Set max exp in bank
     Max: '179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00'
+    Tax:
+      # Storage of taxes taken from players
+      Storage: '0.00'
+    Deposit:
+      Tax:
+        # Percentage to tax players when depositing, 0.01 = 1%
+        Percent: 0.0
+    Withdraw:
+      Tax:
+        # Percentage to tax players when withdrawing, 0.01 = 1%
+        Percent: 0.0
     Interest:
       # Enable bank exp interest
       Enabled: false
@@ -84,18 +160,21 @@ Bank:
         Enabled: false
       Online:
         Percent:
-          # Set the amount as a % to gain, 0.01 is 1%
+          # Set the default amount as a % to gain, 0.01 is 1%, check permissions.yml for more
           Gained: 0.01
-        # Set the max amount of exp gained
+        # Set the max amount of exp payout online
         Max: '179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00'
         # Set the account minimum to give interest
         Minimum: '0.00'
       Offline:
         Percent:
-          # Set the amount as a % to gain, 0.001 is 0.1%
+          # Set the default amount as a % to gain, 0.001 is 0.1%, check permissions.yml for more
           Gained: 0.001
-        # Set the max amount of exp gained
+        # Set the max amount of exp gained offline
         Max: '179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00'
+        Payout:
+          # Set the max amount of exp payout online
+          Max: '179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00'
         # Set the account minimum to give interest
         Minimum: '0.00'
       Timer:
@@ -104,18 +183,48 @@ Bank:
         # Set the amount of time till the next interest given
         # Once set this cannot be modified in the config whilst the server is running
         Next: 1800
+        Sync:
+          # Enable sync payouts for multiple servers
+          Enabled: false
+          # Set sync seed for servers
+          # Both servers require the same seed number for this to work!
+          # You can use a website like https://currentmillis.com/ to seed this number if you want payouts at certain times.
+          Seed: 0
   Money:
     # Enable bank money
     Enabled: true
     Format:
       # Format money in messages
       Enabled: true
+      # Format money in thousands eg 300K
+      Thousands: false
+      # Format money in display
+      Normal: '%,.2f'
+      # Format money rounded in display
+      Round: '%,.0f'
     Full:
       # Show only full dollars
       Dollars: false
     Deposit:
       # Only able to deposit full $ (no decimal)
       Full: false
+      Tax:
+        # Percentage to tax players when depositing, 0.01 = 1%
+        Percent: 0.0
+    Withdraw:
+      # Only able to withdraw full $ (no decimal)
+      Full: false
+      Tax:
+        # Percentage to tax players when withdrawing, 0.01 = 1%
+        Percent: 0.0
+    Default:
+      # Enabled default money
+      Enabled: false
+      # Default amount of money to give new banks
+      Amount: 0.0
+    Tax:
+      # Storage of taxes taken from players
+      Storage: '0.00'
     # Set bank mode to money only
     Only: false
     # Set max money in bank
@@ -130,18 +239,21 @@ Bank:
         Enabled: false
       Online:
         Percent:
-          # Set the amount as a % to gain, 0.01 is 1%
+          # Set the default amount as a % to gain, 0.01 is 1%, check permissions.yml for more
           Gained: 0.01
-        # Set the max amount of money gained
+        # Set the max amount of money payout offline
         Max: '179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00'
         # Set the account minimum to give interest
         Minimum: '0.00'
       Offline:
         Percent:
-          # Set the amount as a % to gain, 0.001 is 0.1%
+          # Set the default amount as a % to gain, 0.001 is 0.1%, check permissions.yml for more
           Gained: 0.001
-        # Set the max amount of money gained
+        # Set the max amount of money gained offline
         Max: '179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00'
+        Payout:
+          # Set the max amount of money payout offline
+          Max: '179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00'
         # Set the account minimum to give interest
         Minimum: '0.00'
       Timer:
@@ -150,6 +262,13 @@ Bank:
         # Set the amount of time till the next interest given
         # Once set this cannot be modified in the config whilst the server is running
         Next: 1800
+        Sync:
+          # Enable sync payouts for multiple servers
+          Enabled: false
+          # Set sync seed for servers
+          # Both servers require the same seed number for this to work!
+          # You can use a website like https://currentmillis.com/ to seed this number if you want payouts at certain times.
+          Seed: 0
   Type:
     Citizens:
       # Enable Citizens / Use /trait add bank-trait
@@ -164,6 +283,26 @@ Bank:
       Enabled: true
       # Sign Text
       Text: '&2[Bank]'
+  Opentype:
+    # Subsets:
+    # ALL, MENU, ITEMS, MONEY, EXP, LOANS
+    Subset:
+      # Enable advanced open types overall
+      Enabled: false
+      Citizens:
+        # Enable advanced open types on citizens, /bank admin npc setopentypes [types...]
+        Enabled: false
+      Command:
+        # Enable advanced open types on command, enables /bank money open, /bank exp open, or /bank open <player> [types...] from console
+        Enabled: false
+      Sign:
+        # Enable subset open types on signs, Add [opentype] to the second line of the sign, i.e ITEMS, if wanting main menu put it first, i.e MENU,ITEMS
+        Enabled: false
+  Disable:
+    # Disable worlds
+    Worlds: []
+    # Disable gamemodes (CREATIVE, SURVIVAL, ADVENTURE, SPECTATOR)
+    Gamemodes: []
   Implementation:
     Skript:
       # Enable skript implementation
@@ -174,6 +313,8 @@ Bank:
       # Enable bank commands for vault eco (/bank eco)
       Commands: false
     Placeholder:
+      # Prefix for placeholders
+      Prefix: bank
       # Enable MVDWPlaceholderAPI
       Mvdw: false
       # Enable PlaceholderAPI
@@ -181,7 +322,7 @@ Bank:
   Expire:
     # Enable the bank expire manager
     Enabled: false
-    # Enable the bank expire manager
+    # Time in days before a players data expires
     Days: 30
   # Enable converters from other plugins here
   # Keep the other plugins folder!
@@ -198,6 +339,9 @@ Bank:
       Enabled: false
     Timeismoney:
       # Enable timeismoney converter (make sure to backup timeismoney data)
+      Enabled: false
+    Bankplus:
+      # Enable bankplus converter (make sure to backup bankplus data)
       Enabled: false
   Mysql:
     Utf8mb4:
@@ -231,7 +375,7 @@ Bank:
       # Global maximum amount to take out loan
       Maximum: '179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00'
       Permission:
-        # Combine permissions to calculate max loan
+        # Combine permissions to calculate max loan (permissions.yml)
         Combine: false
     Deadline:
       # Enable loan deadlines
@@ -298,4 +442,36 @@ Bank:
         Next: 0
         # Set to override the timer next
         Override: 0
+  Death:
+    Items:
+      # Enable items lost on death
+      Remove: false
+    Money:
+      # Enable money lost on death
+      Remove: false
+    Exp:
+      # Enable exp lost on death
+      Remove: false
+  Log:
+    # Set the log levels. Values: LOWEST, LOW, MEDIUM, HIGH, HIGHEST
+    Level: LOWEST
+    Plugin:
+      Level: HIGH
+    Player:
+      Level: HIGH
+    Expire:
+      Level: LOW
+    Hiscore:
+      Level: LOW
+    Interest:
+      Level: LOW
+    Loan:
+      Level: LOW
+  Bal:
+    Top:
+      # Enable '/baltop' (Premium, command_baltop.yml)
+      Enabled: false
+      # Time in seconds to update baltop
+      Update: 120
+
 ```

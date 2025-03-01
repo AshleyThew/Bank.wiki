@@ -1,57 +1,57 @@
-The default sounds.yml generated on 1.16.3
+Generated with bank v4.8.4-RELEASE
 ```
 Global:
   Error:
     Enabled: true
-    Sound: BLOCK_ANVIL_LAND
+    Sound: BLOCK.ANVIL.LAND
     Pitch: 1.0
     Volume: 1.0
 Block:
   Open:
     Enabled: true
-    Sound: ENTITY_PLAYER_LEVELUP
+    Sound: ENTITY.PLAYER.LEVELUP
     Pitch: 1.0
     Volume: 1.0
 Citizens:
   Open:
     Enabled: true
-    Sound: ENTITY_PLAYER_LEVELUP
+    Sound: ENTITY.PLAYER.LEVELUP
     Pitch: 1.0
     Volume: 1.0
 Sign:
   Open:
     Enabled: true
-    Sound: ENTITY_PLAYER_LEVELUP
+    Sound: ENTITY.PLAYER.LEVELUP
     Pitch: 1.0
     Volume: 1.0
 Inventory:
   Global:
     Back:
       Enabled: true
-      Sound: ENTITY_PLAYER_LEVELUP
+      Sound: ENTITY.PLAYER.LEVELUP
       Pitch: 1.0
       Volume: 1.0
   Items:
     Add:
       All:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Hotbar:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Inventory:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
     Change:
       Tab:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
     Open:
@@ -59,304 +59,320 @@ Inventory:
         Item:
           Picker:
             Enabled: true
-            Sound: ENTITY_PLAYER_LEVELUP
+            Sound: ENTITY.PLAYER.LEVELUP
             Pitch: 1.0
             Volume: 1.0
       Buy:
         Slots:
           Enabled: true
-          Sound: ENTITY_PLAYER_LEVELUP
+          Sound: ENTITY.PLAYER.LEVELUP
           Pitch: 1.0
           Volume: 1.0
         Tabs:
           Enabled: true
-          Sound: ENTITY_PLAYER_LEVELUP
+          Sound: ENTITY.PLAYER.LEVELUP
           Pitch: 1.0
           Volume: 1.0
       Add:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Remove:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Trashcan:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Sort:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
     Scroll:
       Down:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Up:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
     Item:
       Add:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Take:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
+        Pitch: 1.0
+        Volume: 1.0
+      Full:
+        Enabled: true
+        Sound: BLOCK.ANVIL.LAND
         Pitch: 1.0
         Volume: 1.0
     Buy:
       Slots:
         Minus:
           Enabled: true
-          Sound: ENTITY_PLAYER_LEVELUP
+          Sound: ENTITY.PLAYER.LEVELUP
           Pitch: 1.0
           Volume: 1.0
         Buy:
           Enabled: true
-          Sound: ENTITY_PLAYER_LEVELUP
+          Sound: ENTITY.PLAYER.LEVELUP
           Pitch: 1.0
           Volume: 1.0
         Add:
           Enabled: true
-          Sound: ENTITY_PLAYER_LEVELUP
+          Sound: ENTITY.PLAYER.LEVELUP
           Pitch: 1.0
           Volume: 1.0
       Tabs:
         Minus:
           Enabled: true
-          Sound: ENTITY_PLAYER_LEVELUP
+          Sound: ENTITY.PLAYER.LEVELUP
           Pitch: 1.0
           Volume: 1.0
         Buy:
           Enabled: true
-          Sound: ENTITY_PLAYER_LEVELUP
+          Sound: ENTITY.PLAYER.LEVELUP
           Pitch: 1.0
           Volume: 1.0
         Add:
           Enabled: true
-          Sound: ENTITY_PLAYER_LEVELUP
+          Sound: ENTITY.PLAYER.LEVELUP
           Pitch: 1.0
           Volume: 1.0
     Remove:
       All:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Inventory:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Hotbar:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
     Sort:
       Material:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Name:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Amount:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
     Tabitempicker:
       Reset:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Up:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Down:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Select:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
   Money:
     Withdraw:
       Enabled: true
-      Sound: ENTITY_PLAYER_LEVELUP
+      Sound: ENTITY.PLAYER.LEVELUP
       Pitch: 1.0
       Volume: 1.0
       All:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
     Deposit:
       Enabled: true
-      Sound: ENTITY_PLAYER_LEVELUP
+      Sound: ENTITY.PLAYER.LEVELUP
       Pitch: 1.0
       Volume: 1.0
       All:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
     Send:
       Other:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
   Menu:
     Open:
       Pin:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Money:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Items:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Exp:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Loans:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Loan:
         View:
           Enabled: true
-          Sound: ENTITY_PLAYER_LEVELUP
+          Sound: ENTITY.PLAYER.LEVELUP
           Pitch: 1.0
           Volume: 1.0
   Exp:
     Withdraw:
       Enabled: true
-      Sound: ENTITY_PLAYER_LEVELUP
+      Sound: ENTITY.PLAYER.LEVELUP
       Pitch: 1.0
       Volume: 1.0
       All:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
     Deposit:
       Enabled: true
-      Sound: ENTITY_PLAYER_LEVELUP
+      Sound: ENTITY.PLAYER.LEVELUP
       Pitch: 1.0
       Volume: 1.0
       All:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
     Send:
       Other:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
   Loans:
     Payback:
       All:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
     Open:
       Take:
         Out:
           Enabled: true
-          Sound: ENTITY_PLAYER_LEVELUP
+          Sound: ENTITY.PLAYER.LEVELUP
           Pitch: 1.0
           Volume: 1.0
       View:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
     Take:
       Out:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
     View:
       Up:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
       Down:
         Enabled: true
-        Sound: ENTITY_PLAYER_LEVELUP
+        Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
   Pin:
     Click:
       Enabled: true
-      Sound: ENTITY_PLAYER_LEVELUP
+      Sound: ENTITY.PLAYER.LEVELUP
       Pitch: 1.0
       Volume: 1.0
     Clear:
       Enabled: true
-      Sound: ENTITY_PLAYER_LEVELUP
+      Sound: ENTITY.PLAYER.LEVELUP
       Pitch: 1.0
       Volume: 1.0
     Set:
       Enabled: true
-      Sound: ENTITY_PLAYER_LEVELUP
+      Sound: ENTITY.PLAYER.LEVELUP
       Pitch: 1.0
       Volume: 1.0
     Remove:
       Enabled: true
-      Sound: ENTITY_PLAYER_LEVELUP
+      Sound: ENTITY.PLAYER.LEVELUP
       Pitch: 1.0
       Volume: 1.0
 Money:
   Send:
     Other:
       Enabled: true
-      Sound: ENTITY_PLAYER_LEVELUP
+      Sound: ENTITY.PLAYER.LEVELUP
+      Pitch: 1.0
+      Volume: 1.0
+    Receive:
+      Enabled: true
+      Sound: ENTITY.PLAYER.LEVELUP
       Pitch: 1.0
       Volume: 1.0
 Exp:
   Send:
     Other:
       Enabled: true
-      Sound: ENTITY_PLAYER_LEVELUP
+      Sound: ENTITY.PLAYER.LEVELUP
       Pitch: 1.0
       Volume: 1.0
+    Receive:
+      Enabled: true
+      Sound: ENTITY.PLAYER.LEVELUP
+      Pitch: 1.0
+      Volume: 1.0
+
 ```

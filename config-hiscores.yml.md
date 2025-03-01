@@ -1,10 +1,12 @@
-The default hiscores.yml generated on 1.16.3
+Generated with bank v4.8.4-RELEASE
 ```
 # Hiscores config file
 Hiscore:
   Money:
-    # Enable money highscores
+    # Enable money hiscores
     Enabled: false
+    # Amount per page to display
+    Page: 10
     Cache:
       # Dont change, or set to 0 to rebuild cache from scratch
       Last: 0
@@ -17,9 +19,32 @@ Hiscore:
       Update: 1800
       # Amount of players to cache in memory by default
       Default: 100
-    # Amount per page to display
-    Page: 10
     Placeholder:
       # Format for placeholder return, only works with placeholderapi
       Format: '&6$<amount> &a<name>'
+      # Show placeholder full amount
+      Full: false
+  Exp:
+    # Enable exp hiscores
+    Enabled: false
+    # Amount per page to display
+    Page: 10
+    Cache:
+      # Dont change, or set to 0 to rebuild cache from scratch
+      Last: 0
+      # Set only 1 server to true
+      Main: true
+      Include:
+        # Include offline exp in hiscores
+        Offline: true
+      # Time in seconds to update the cache next
+      Update: 1800
+      # Amount of players to cache in memory by default
+      Default: 100
+    Placeholder:
+      # Format for placeholder return, only works with placeholderapi
+      Format: '&6$<amount> &a<name>'
+      # Show placeholder full amount
+      Full: false
+
 ```

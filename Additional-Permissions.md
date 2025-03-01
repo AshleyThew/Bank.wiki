@@ -1,4 +1,4 @@
-### Additional Permissions:  
+# Additional Permissions:  
 
 > Opening:  
 > To place signs: bank.signs.place  

@@ -1,4 +1,4 @@
-The default inventories.yml generated on 1.16.3
+Generated with bank v4.8.4-RELEASE
 ```
 # This config file handles all inventory sizes and titles for this plugin allowing all items to be dynamically changed
 #
@@ -87,4 +87,10 @@ Bank:
         Size: 9
         Title: Bank Admin Blacklist Item Editor
         Permission: bank.admin.blacklist.edit
+    Item:
+      Default:
+        Size: 54
+        Title: Bank Admin Default Items
+        Permission: bank.admin.item.default.open
+
 ```

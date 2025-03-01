@@ -1,4 +1,4 @@
-The default commands.yml generated on 1.16.3
+Generated with bank v4.8.4-RELEASE
 ```
 # This config file handles all commands for this plugin allowing all commands to be dynamically changed
 #
@@ -27,20 +27,54 @@ Bank:
         Reload:
           Command: reload
           Permission: bank.admin.reload
-        Add:
-          Command: add
-          Permission: bank.admin.add
+        Block:
+          Command: block
+          Permission: bank.admin.block
           Argument:
-            Block:
-              Command: block
-              Permission: bank.admin.add.block
-        Remove:
-          Command: remove
-          Permission: bank.admin.remove
+            Add:
+              Command: add
+              Permission: bank.admin.block.add
+            Remove:
+              Command: remove
+              Permission: bank.admin.block.remove
+        Debug:
+          Command: debug
+          Permission: bank.admin.debug
           Argument:
-            Block:
-              Command: block
-              Permission: bank.admin.remove.block
+            Item:
+              Command: item
+              Permission: bank.admin.debug.item
+        Exp:
+          Command: exp
+          Permission: bank.admin.exp
+          Argument:
+            Add:
+              Command: add
+              Permission: bank.admin.exp.add
+              Info:
+              - <player> <amount>
+            Balance:
+              Command: balance
+              Permission: bank.admin.exp.balance
+              Info:
+              - <player>
+            Subtract:
+              Command: subtract
+              Permission: bank.admin.exp.subtract
+              Info:
+              - <player> <amount>
+        Reset:
+          Command: reset
+          Permission: bank.admin.reset
+          Info:
+          - <name>
+        Fix:
+          Command: fix
+          Permission: bank.admin.fix
+          Argument:
+            Usernames:
+              Command: usernames
+              Permission: bank.admin.fix.usernames
         Pin:
           Command: pin
           Permission: bank.admin.pin
@@ -55,6 +89,12 @@ Bank:
             Blacklist:
               Command: blacklist
               Permission: bank.admin.item.blacklist
+            Trashblacklist:
+              Command: trashblacklist
+              Permission: bank.admin.item.blacklist
+            Default:
+              Command: default
+              Permission: bank.admin.item.default
         Permission:
           Command: permission
           Permission: bank.admin.permission
@@ -64,16 +104,54 @@ Bank:
               Permission: bank.admin.permission.history
               Info:
               - <name>
+            Update:
+              Command: update
+              Permission: bank.admin.permission.update
+              Info:
+              - <name>
         Lookup:
           Command: lookup
           Permission: bank.admin.lookup
           Info:
           - <name>
+        Money:
+          Command: money
+          Permission: bank.admin.money
+          Argument:
+            Add:
+              Command: add
+              Permission: bank.admin.money.add
+              Info:
+              - <player> <amount>
+            Balance:
+              Command: balance
+              Permission: bank.admin.money.balance
+              Info:
+              - <player>
+            Subtract:
+              Command: subtract
+              Permission: bank.admin.money.subtract
+              Info:
+              - <player> <amount>
         Open:
           Command: open
           Permission: bank.admin.open
           Info:
           - <player>
+        Force:
+          Command: force
+          Permission: bank.admin.force
+          Argument:
+            Open:
+              Command: open
+              Permission: bank.admin.force.open
+              Info:
+              - <player>
+        Lock:
+          Command: lock
+          Permission: bank.admin.lock
+          Info:
+          - <player> <true/false>
         Save:
           Command: save
           Permission: bank.admin.save
@@ -82,7 +160,7 @@ Bank:
           Permission: bank.admin.slots
           Argument:
             Add:
-              Command: give
+              Command: add
               Permission: bank.admin.slots.add
               Info:
               - <player> <amount>
@@ -91,6 +169,27 @@ Bank:
               Permission: bank.admin.slots.set
               Info:
               - <player> <amount>
+        Tax:
+          Command: tax
+          Permission: bank.admin.tax
+          Argument:
+            Info:
+              Command: withdraw
+              Permission: bank.admin.tax.info
+            Withdraw:
+              Command: withdraw
+              Permission: bank.admin.tax.withdraw
+              Info:
+              - <player> <amount>
+        Npc:
+          Command: npc
+          Permission: bank.admin.npc
+          Argument:
+            Setopentypes:
+              Command: setopentypes
+              Permission: bank.admin.npc.setopentypes
+              Info:
+              - '[types...]'
     Eco:
       Command: eco
       Permission: bank.admin.eco
@@ -114,12 +213,18 @@ Bank:
       Command: exp
       Permission: bank.exp
       Argument:
+        # Enable command opentypes subset in config.yml
+        Open:
+          Command: open
+          Permission: bank.exp.open
         Balance:
           Command: balance
           Permission: bank.exp.balance
         Deposit:
           Command: deposit
           Permission: bank.exp.deposit
+          Info:
+          - <amount>
           Argument:
             All:
               Command: all
@@ -127,20 +232,31 @@ Bank:
         Withdraw:
           Command: withdraw
           Permission: bank.exp.withdraw
+          Info:
+          - <amount>
           Argument:
             All:
               Command: all
               Permission: bank.exp.withdraw.all
+        Send:
+          Command: send
+          Permission: bank.exp.send
     Money:
       Command: money
       Permission: bank.money
       Argument:
+        # Enable command opentypes subset in config.yml
+        Open:
+          Command: open
+          Permission: bank.money.open
         Balance:
           Command: balance
           Permission: bank.money.balance
         Deposit:
           Command: deposit
           Permission: bank.money.deposit
+          Info:
+          - <amount>
           Argument:
             All:
               Command: all
@@ -148,9 +264,13 @@ Bank:
         Pay:
           Command: pay
           Permission: bank.money.pay
+          Info:
+          - <name> <amount>
         Withdraw:
           Command: withdraw
           Permission: bank.money.withdraw
+          Info:
+          - <amount>
           Argument:
             All:
               Command: all
@@ -158,6 +278,31 @@ Bank:
     Open:
       Command: open
       Permission: bank.open.command
+      Argument:
+        # Enable command advanced in config.yml
+        Exp:
+          Command: exp
+          Permission: bank.open.command.exp
+        # Enable command advanced in config.yml
+        Items:
+          Command: items
+          Permission: bank.open.command.items
+        # Enable command advanced in config.yml
+        Loans:
+          Command: loans
+          Permission: bank.open.command.loans
+        # Enable command advanced in config.yml
+        Menu:
+          Command: menu
+          Permission: bank.open.command.menu
+        # Enable command advanced in config.yml
+        Money:
+          Command: money
+          Permission: bank.open.command.money
+        # Enable command advanced in config.yml
+        Pin:
+          Command: pin
+          Permission: bank.open.command.pin
     Top:
       Command: top
       Permission: bank.top
@@ -167,7 +312,13 @@ Bank:
           Permission: bank.top.money
           Info:
           - <page>
+        Exp:
+          Command: exp
+          Permission: bank.top.exp
+          Info:
+          - <page>
     Info:
       Command: info
       Permission: bank.info
+
 ```

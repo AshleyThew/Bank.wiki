@@ -1,28 +1,56 @@
-The default items.yml generated on 1.16.3
+Generated with bank v4.8.4-RELEASE
 ```
 # This config file handles all gui items for this plugin allowing all items to be dynamically changed
 #
-# Item node parameters
+# ~Item node parameters~
 # Required: Material, Durability, Amount
 # Additional: Name, Lore, Unbreakable
-# Special:
-# Slot: Set the slot in the inventory, can be used in some cases to specify length, if default -1 then changing will do nothing.
-# HeadURL: <url> / Head url from minecraft player skin
+# ~Special~
+# Slot: <slot> Set the slot in the inventory, can be used in some cases to specify length, if default -1 then changing will do nothing.
+# Slots: Duplicate this item to additional slots. Integer list.
+# HeadURL: <url> / Head url from minecraft player skin, requires Item.Material to be PLAYER_HEAD or PLAYER_SKULL (Premium)"
 # HeadDB: <headdb-id> / HeadDB identifier
+# PlayerHead: <true/false> If this should be the players own head.
 # Enchant: <enchant_name>
+# ItemFlags:- <itemflag1> See: https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html
+# - <itemflag2>
 # CustomModelData: <integer> (1.14+ only!)
+# HideTooltip: <true/false> Hide tools from item (1.20.5+ only!)
+#
+# ~Example with all~
+# Blank:
+#   Material: BLACK_STAINED_GLASS_PANE
+#   Durability: 0
+#   Amount: 1
+#   Slot: -1
+#   Name: 'Example name'
+#   Lore:
+#   - '&cExample lore'
+#   - '&aExample second lore'
+#   Unbreakable: true
+#   Slots:
+#   - 2
+#   - 3
+#   HeadURL: 'http://textures.minecraft.net/texture/1998e3668a6ca62eb75f36fa4bb7f5ecdb26b170aacd3377db53f62f188b38'
+#   HeadDB: 'burger'
+#   Enchant: 'THORNS'
+#   ItemFlags:  - "HIDE_ENCHANTS"
+#   CustomModelData: 69
+#   HideTooltip: true
+#
 Bank:
-  Back:
-    Material: RED_STAINED_GLASS_PANE
-    Durability: 0
-    Amount: 1
-    Slot: -1
-    Name: '&cBack'
-    Lore:
-    - '&cGo back'
   Item:
+    Back:
+      Material: RED_STAINED_GLASS_PANE
+      Durability: 0
+      Amount: 1
+      Slot: 0
+      Name: '&cBack'
+      Lore:
+      - '&cGo back'
     Tab:
       # Available: <tab>, <items>
+      # .Tabs: Inventory slots to show tabs in. If tabs are allowed to exceed 9 the first and last slot will be used for scrolling.
       Number:
         Material: LIGHT_BLUE_STAINED_GLASS_PANE
         Durability: 0
@@ -31,6 +59,43 @@ Bank:
         Name: '&bTab <tab>'
         Lore:
         - '&9<items> Items'
+        Tabs:
+        - 45
+        - 46
+        - 47
+        - 48
+        - 49
+        - 50
+        - 51
+        - 52
+        - 53
+      # Slot is handled by BANK.ITEM.TAB.NUMBER
+      Left:
+        Material: CYAN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: -1
+        Name: '&bTab <tab>'
+        Lore:
+        - '&9<items> Items'
+      # Slot is handled by BANK.ITEM.TAB.NUMBER
+      Right:
+        Material: CYAN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: -1
+        Name: '&bTab <tab>'
+        Lore:
+        - '&9<items> Items'
+      # Available: <tab>
+      Locked:
+        Material: RED_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: -1
+        Name: '&bTab <tab>'
+        Lore:
+        - '&cLocked'
       # Available: <tab>, <items>
       Current:
         Material: GREEN_STAINED_GLASS_PANE
@@ -117,19 +182,37 @@ Bank:
       Name: '&cTrashcan'
       Lore:
       - '&cItems are destroyed'
-    # Items.Slot: amount of items to show (note disabling tabs adds + 9 to this)
+    # .Start: Start slot for setting items
+    # .Width: Amount of columns to show
+    # .Rows: Amount of rows to show
     Items:
-      Material: AIR
+      Start: 9
+      Width: 9
+      Rows: 4
+    # Available: <cost>
+    Locked:
+      Material: RED_STAINED_GLASS_PANE
       Durability: 0
       Amount: 1
-      Slot: 36
+      Slot: -1
+      Name: '&cSlot locked'
+      Lore:
+      - '&aPurchase more slots to unlock.'
+      - '&aClick to unlock for $<cost>'
     Blacklist:
-      # Items.Slot: amount of items to show
+      # .Slots: amount of checks to show
+      # .Start: Start slot for showing history
       Items:
-        Material: AIR
+        Slots: 45
+        Start: 9
+      Back:
+        Material: RED_STAINED_GLASS_PANE
         Durability: 0
         Amount: 1
-        Slot: 45
+        Slot: 0
+        Name: '&cBack'
+        Lore:
+        - '&cGo back'
       Green:
         Material: GREEN_STAINED_GLASS_PANE
         Durability: 0
@@ -146,7 +229,63 @@ Bank:
         Name: '&c<name>'
         Lore:
         - '&9Click to toggle'
+      Scroll:
+        Up:
+          Material: BLACK_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 7
+          Name: '&bScroll Up'
+          Lore:
+          - '&aScrolls up the tab'
+        Down:
+          Material: BLACK_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 8
+          Name: '&bScroll Down'
+          Lore:
+          - '&aScrolls down the tab'
+    Default:
+      # .Slots: amount of checks to show
+      # .Start: Start slot for showing history
+      Items:
+        Slots: 45
+        Start: 9
+      Back:
+        Material: RED_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 0
+        Name: '&cBack'
+        Lore:
+        - '&cGo back'
+      Scroll:
+        Up:
+          Material: BLACK_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 7
+          Name: '&bScroll Up'
+          Lore:
+          - '&aScrolls up the tab'
+        Down:
+          Material: BLACK_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 8
+          Name: '&bScroll Down'
+          Lore:
+          - '&aScrolls down the tab'
     Buy:
+      Back:
+        Material: RED_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 0
+        Name: '&cBack'
+        Lore:
+        - '&cGo back'
       Slot:
         Minus:
           Material: RED_STAINED_GLASS_PANE
@@ -168,6 +307,14 @@ Bank:
           Slot: 5
           Name: '&a+'
       Tab:
+        Back:
+          Material: RED_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 0
+          Name: '&cBack'
+          Lore:
+          - '&cGo back'
         Minus:
           Material: RED_STAINED_GLASS_PANE
           Durability: 0
@@ -189,23 +336,49 @@ Bank:
           Name: '&a+'
   Permission:
     History:
-      # Items.Slot: amount of checks to show
+      # .Slots: amount of checks to show
+      # .Start: Start slot for showing history
       List:
-        Material: AIR
-        Durability: 0
-        Amount: 1
-        Slot: 45
+        Slots: 45
+        Start: 9
       'True':
         Material: GREEN_STAINED_GLASS_PANE
         Durability: 0
         Amount: 1
         Slot: -1
+        Name: ''
       'False':
         Material: RED_STAINED_GLASS_PANE
         Durability: 0
         Amount: 1
         Slot: -1
+        Name: ''
+      Scroll:
+        Up:
+          Material: BLACK_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 7
+          Name: '&bScroll Up'
+          Lore:
+          - '&aScrolls up the tab'
+        Down:
+          Material: BLACK_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 8
+          Name: '&bScroll Down'
+          Lore:
+          - '&aScrolls down the tab'
   Add:
+    Back:
+      Material: RED_STAINED_GLASS_PANE
+      Durability: 0
+      Amount: 1
+      Slot: 0
+      Name: '&cBack'
+      Lore:
+      - '&cGo back'
     All:
       Material: LIGHT_BLUE_STAINED_GLASS_PANE
       Durability: 0
@@ -231,6 +404,14 @@ Bank:
       Lore:
       - '&aAdds all items in your hotbar'
   Remove:
+    Back:
+      Material: RED_STAINED_GLASS_PANE
+      Durability: 0
+      Amount: 1
+      Slot: 0
+      Name: '&cBack'
+      Lore:
+      - '&cGo back'
     All:
       Material: LIGHT_BLUE_STAINED_GLASS_PANE
       Durability: 0
@@ -256,6 +437,14 @@ Bank:
       Lore:
       - '&aRemoves all items to your hotbar'
   Sort:
+    Back:
+      Material: RED_STAINED_GLASS_PANE
+      Durability: 0
+      Amount: 1
+      Slot: 0
+      Name: '&cBack'
+      Lore:
+      - '&cGo back'
     Material:
       Material: LIGHT_BLUE_STAINED_GLASS_PANE
       Durability: 0
@@ -333,6 +522,14 @@ Bank:
       Name: '&b<exp> exp'
       Lore:
       - '&aYour current amount of exp'
+    Back:
+      Material: RED_STAINED_GLASS_PANE
+      Durability: 0
+      Amount: 1
+      Slot: 0
+      Name: '&cBack'
+      Lore:
+      - '&cGo back'
     Withdraw:
       Material: RED_STAINED_GLASS_PANE
       Durability: 0
@@ -365,6 +562,14 @@ Bank:
       Name: '&bClick to deposit all exp'
       Lore:
       - '&aDeposits all exp'
+    Send:
+      Material: GREEN_STAINED_GLASS_PANE
+      Durability: 0
+      Amount: 1
+      Slot: 8
+      Name: '&bSend exp'
+      Lore:
+      - '&aSend exp to another player.'
   Money:
     # Available: <money>
     Balance:
@@ -375,6 +580,14 @@ Bank:
       Name: '&bBalance: $<money>'
       Lore:
       - '&aYour current amount of $$'
+    Back:
+      Material: RED_STAINED_GLASS_PANE
+      Durability: 0
+      Amount: 1
+      Slot: 0
+      Name: '&cBack'
+      Lore:
+      - '&cGo back'
     Withdraw:
       Material: RED_STAINED_GLASS_PANE
       Durability: 0
@@ -407,7 +620,23 @@ Bank:
       Name: '&bClick to deposit all money'
       Lore:
       - '&aDeposits all money'
+    Send:
+      Material: GREEN_STAINED_GLASS_PANE
+      Durability: 0
+      Amount: 1
+      Slot: 8
+      Name: '&bSend money'
+      Lore:
+      - '&aSend money to another player.'
   Pin:
+    Back:
+      Material: RED_STAINED_GLASS_PANE
+      Durability: 0
+      Amount: 1
+      Slot: 0
+      Name: '&cBack'
+      Lore:
+      - '&cGo back'
     Set:
       Material: GREEN_STAINED_GLASS_PANE
       Durability: 0
@@ -432,42 +661,119 @@ Bank:
       Name: '&aClear Pin'
       Lore:
       - '&aClick to clear'
+    # Each pin slot is randomized except for Zero
     # Available: <number>
-    # Number.Slot: Top left of the 3 x 3 pad
     Number:
-      Material: GREEN_STAINED_GLASS_PANE
-      Durability: 0
-      Amount: 1
-      Slot: 12
-      Name: '&b<number>'
-    Zero:
-      Material: LIGHT_BLUE_STAINED_GLASS_PANE
-      Durability: 0
-      Amount: 1
-      Slot: 40
-      Name: '&b0'
+      One:
+        Material: GREEN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 12
+        Name: '&b1'
+      Two:
+        Material: GREEN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 2
+        Slot: 13
+        Name: '&b2'
+      Three:
+        Material: GREEN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 3
+        Slot: 14
+        Name: '&b3'
+      Four:
+        Material: GREEN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 4
+        Slot: 21
+        Name: '&b4'
+      Five:
+        Material: GREEN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 5
+        Slot: 22
+        Name: '&b5'
+      Six:
+        Material: GREEN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 6
+        Slot: 23
+        Name: '&b6'
+      Seven:
+        Material: GREEN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 7
+        Slot: 30
+        Name: '&b7'
+      Eight:
+        Material: GREEN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 8
+        Slot: 31
+        Name: '&b8'
+      Nine:
+        Material: GREEN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 9
+        Slot: 32
+        Name: '&b9'
+      Zero:
+        Material: LIGHT_BLUE_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 40
+        Name: '&b0'
+    # Available: <length>
     Progress:
       # Finished.Slot: Starting progress slot
       Finished:
         Material: GREEN_STAINED_GLASS_PANE
         Durability: 0
         Amount: 1
-        Slot: 17
+        Slot: -1
         Name: '&b<length>/4'
-      # Unfinished.Slot: Addition progress slot (17 + (number * 9))
-      Unfinished:
-        Material: YELLOW_STAINED_GLASS_PANE
-        Durability: 0
-        Amount: 1
-        Slot: 9
-        Name: '&b<length>/4'
+      Slot:
+        '1':
+          Material: YELLOW_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 17
+          Name: '&b<length>/4'
+        '2':
+          Material: YELLOW_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 26
+          Name: '&b<length>/4'
+        '3':
+          Material: YELLOW_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 35
+          Name: '&b<length>/4'
+        '4':
+          Material: YELLOW_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 44
+          Name: '&b<length>/4'
   Anvil:
     Input:
       Material: BLACK_STAINED_GLASS_PANE
       Durability: 0
       Amount: 1
       Slot: 5
+      Name: ''
   Loans:
+    Back:
+      Material: RED_STAINED_GLASS_PANE
+      Durability: 0
+      Amount: 1
+      Slot: 0
+      Name: '&cBack'
+      Lore:
+      - '&cGo back'
     View:
       Material: GREEN_STAINED_GLASS_PANE
       Durability: 0
@@ -512,6 +818,14 @@ Bank:
       - '&aCreated: <created>'
       - '&9Click to payback'
     View:
+      Back:
+        Material: RED_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 0
+        Name: '&cBack'
+        Lore:
+        - '&cGo back'
       Previous:
         Material: LIGHT_BLUE_STAINED_GLASS_PANE
         Durability: 0
@@ -530,6 +844,14 @@ Bank:
         - '&aClick to view next loan'
     Take:
       Out:
+        Back:
+          Material: RED_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 0
+          Name: '&cBack'
+          Lore:
+          - '&cGo back'
         Payback:
           Material: LIGHT_BLUE_STAINED_GLASS_PANE
           Durability: 0
@@ -615,4 +937,14 @@ Bank:
               Name: '&cMax loans reached'
               Lore:
               - '&cYou have already taken out the maximum amount of loans'
+  Trashcan:
+    Back:
+      Material: RED_STAINED_GLASS_PANE
+      Durability: 0
+      Amount: 1
+      Slot: 0
+      Name: '&cBack'
+      Lore:
+      - '&cGo back'
+
 ```

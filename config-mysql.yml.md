@@ -1,4 +1,4 @@
-The default mysql.yml generated on 1.16.3
+Generated with bank v4.8.4-RELEASE
 ```
 SQL:
   user: user
@@ -7,4 +7,5 @@ SQL:
   port: '3306'
   database: db
   extra: ?useUnicode=true&characterEncoding=utf-8
+
 ```
