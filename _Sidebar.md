@@ -11,20 +11,20 @@ Setup:
 - [Interest](Interest)
 
 Configs:
-
-- [command_baltop.yml](config-command_baltop.md)
-- [commands.yml](config-commands.md)
-- [config.yml](config-config.md)
-- [convert.yml](config-convert.md)
-- [default_items.yml](config-default_items.md)
-- [hiscores.yml](config-hiscores.md)
-- [inventories.yml](config-inventories.md)
-- [itemblacklist.yml](config-itemblacklist.md)
-- [items.yml](config-items.md)
-- [language.yml](config-language.md)
-- [mysql.yml](config-mysql.md)
-- [permissions.yml](config-permissions.md)
-- [sounds.yml](config-sounds.md)
+* [command_baltop.yml](config-command_baltop.yml.md)
+* [commands.yml](config-commands.yml.md)
+* [config.yml](config-config.yml.md)
+* [convert.yml](config-convert.yml.md)
+* [default_items.yml](config-default_items.yml.md)
+* [hiscores.yml](config-hiscores.yml.md)
+* [inventories.yml](config-inventories.yml.md)
+* [itemblacklist.yml](config-itemblacklist.yml.md)
+* [items.yml](config-items.yml.md)
+* [language.yml](config-language.yml.md)
+* [mysql.yml](config-mysql.yml.md)
+* [permissions.yml](config-permissions.yml.md)
+* [sounds.yml](config-sounds.yml.md)
+* [upgrade.yml](config-upgrade.yml.md)
 
 Other:
 
