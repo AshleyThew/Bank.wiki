@@ -396,7 +396,7 @@ Bank:
         Sync:
           # Sync timer with interest
           Interest: false
-        # Time in minutes to check payback
+        # Time in seconds to check payback
         Time: 1800
         # Not modifiable unless the server is stopped
         Next: 0
@@ -436,7 +436,7 @@ Bank:
         # Enable loan interest message
         Enabled: false
       Timer:
-        # Time in minutes to add interest
+        # Time in seconds to add interest
         Time: 1800
         # Not modifiable unless the server is stopped
         Next: 0

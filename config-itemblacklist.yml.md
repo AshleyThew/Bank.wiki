@@ -14,6 +14,9 @@ Blacklisted:
   # I suggest using a website such as https://regex101.com/ to create regex's
   Lore:
   - Example lore of item
+  Player:
+    # Blacklist player inventory slots that items cannot be placed in
+    Slots: []
 Trash:
   # Items that are trash blacklist are saved here
   # Use '/bank admin item trashblacklist' in-game
