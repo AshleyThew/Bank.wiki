@@ -13,6 +13,13 @@ All item information like custom names, lore, enchantments, attributes and unbre
 3. If using exp/money/loan interest, make sure to set one server to be the main for each, these will handle the offline interests.
 4. Complete.
 
+### MongoDB:
+
+1. To use mysql change the **Bank.SaveType** in your **config.yml**
+2. Edit the **mongodb.yml** with your mongodb settings. (If incorrect it will switch to sqlite)
+3. If using exp/money/loan interest, make sure to set one server to be the main for each, these will handle the offline interests.
+4. Complete.
+
 ### Structure:
 
 Both MySQL and SQLite will create the same table and data structure.
