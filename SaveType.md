@@ -29,6 +29,8 @@ Both MySQL and SQLite will create the same table and data structure.
 - bank_player_lock stores if a player is currently loaded on a server, note that if a server crashes it won't reset this.
 - bank_uuids holds an updated list for uuid -> name and vise versa storage
 
+Mongodb follows the same naming structure but is obviously not compatible to be directly extracted into sql systems.
+
 ### Locked/Loading
 
 If a player encounters the locked/loading message, this is because their account data wasn't released by another server before they loaded in.
