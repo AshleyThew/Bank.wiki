@@ -9,22 +9,24 @@ Setup:
 - [Setup](Setup)
 - [SaveType](SaveType)
 - [Interest](Interest)
+- [Converstion](Conversion)
 
 Configs:
-* [command_baltop.yml](config-command_baltop.yml)
-* [commands.yml](config-commands.yml)
-* [config.yml](config-config.yml)
-* [convert.yml](config-convert.yml)
-* [default_items.yml](config-default_items.yml)
-* [hiscores.yml](config-hiscores.yml)
-* [inventories.yml](config-inventories.yml)
-* [itemblacklist.yml](config-itemblacklist.yml)
-* [items.yml](config-items.yml)
-* [language.yml](config-language.yml)
-* [mysql.yml](config-mysql.yml)
-* [permissions.yml](config-permissions.yml)
-* [sounds.yml](config-sounds.yml)
-* [upgrade.yml](config-upgrade.yml)
+
+- [command_baltop.yml](config-command_baltop.yml)
+- [commands.yml](config-commands.yml)
+- [config.yml](config-config.yml)
+- [convert.yml](config-convert.yml)
+- [default_items.yml](config-default_items.yml)
+- [hiscores.yml](config-hiscores.yml)
+- [inventories.yml](config-inventories.yml)
+- [itemblacklist.yml](config-itemblacklist.yml)
+- [items.yml](config-items.yml)
+- [language.yml](config-language.yml)
+- [mysql.yml](config-mysql.yml)
+- [permissions.yml](config-permissions.yml)
+- [sounds.yml](config-sounds.yml)
+- [upgrade.yml](config-upgrade.yml)
 
 Other:
 
