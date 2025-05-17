@@ -30,9 +30,9 @@ The account will automatically unlock after 10 seconds.
 
 ### Converting SaveType
 
-Follow the footsteps to convert to/from sqlite/mysql.
+Follow the footsteps to convert to/from sqlite/mysql/mongodb.
 
-1. Edit **mysql.yml** values to your database values
+1. Edit **mysql.yml** or **mongodb.yml** values to your database values
 2. Read **convert.yml** and set Convert.Confirm to true
 3. Restart server do not reload!
 4. Server will convert, note players may not join whilst it is converting.
