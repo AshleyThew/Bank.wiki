@@ -1,4 +1,4 @@
-Generated with bank v4.8.4-RELEASE
+Generated with bank v5.0.8-RELEASE
 ```
 # This config file handles all commands for this plugin allowing all commands to be dynamically changed
 #
@@ -275,6 +275,26 @@ Bank:
             All:
               Command: all
               Permission: bank.money.withdraw.all
+    Items:
+      Command: items
+      Permission: bank.items
+      Argument:
+        # Enable command opentypes subset in config.yml
+        Open:
+          Command: open
+          Permission: bank.items.open
+    Cheque:
+      Command: cheque
+      Permission: bank.cheque
+      Argument:
+        Create:
+          Command: create
+          Permission: bank.cheque.create
+          Info:
+          - <amount> [player]
+        Book:
+          Command: book
+          Permission: bank.cheque.book
     Open:
       Command: open
       Permission: bank.open.command

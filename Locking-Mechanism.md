@@ -1,12 +1,40 @@
-# Locking Mechanism
+﻿# Locking Mechanism
 
-The `Locking Mechanism` is an essential part of the banking system for networks with multiple servers. This function has a very important role in ensuring the safety and integrity of your player's data.
+## Overview
+The locking mechanism prevents concurrent account access conflicts across single-server and multi-server deployments.
 
-Imagine a player is playing the game on one server and switchs to another, before the first server is able to save the second trying to access the player's bank data. This could lead to problems like data corruption or duplication as seen in many buggy plugins.
+## How It Works
+Bank uses lock records during account load/save cycles:
+- Standard lock mode uses boolean lock state.
+- Time lock mode uses timestamp-based unlock logic.
 
-To prevent this, the `Locking Mechanism` locks the players account while they are online in one server. It's like having a personal security guard who locks a players bank account as soon as they log in and keeps it locked until they log out. This ensures that no other server accesses or overwrites their data whilst logged in.
+When a player switches servers quickly, lock checks reduce duplicate load/write risk and preserve account integrity.
 
-Now, when the player switches servers, the locking mechanism detects that the player's data is unlocked. It automatically recognizes that the player has logged out from the previous server and is now logging into a new server. At this point, the locking mechanism takes action and loads the player's data in the new server, ensuring a seamless transition.
+## Configuration
+Relevant keys:
+- `Bank.Save.Lock.Time`
+- `Bank.Save.Load.Delay`
 
-This feature is a great asset to the plugin as it provides an extra layer of security to player's data, ensuring a smooth gaming experience by preventing any potential data issues. So, while your players are busy enjoying your game, the plugin is working in the background, protecting your player's bank.
+## Commands
+Admin lock operations:
+- `/bank admin lock <player> <true/false>`
+
+## Permissions
+- `bank.admin.lock`
+
+## Data and Storage
+Lock state is persisted in storage lock tables/collections:
+- standard lock records
+- time-lock records
+
+## Examples
+- Multi-server network with rapid server switching benefits from lock enforcement to avoid data races.
+
+## Troubleshooting
+- Player appears stuck locked: inspect lock state and use admin lock command.
+- Frequent lock warnings: review server switching flow and save latency.
+
+## Related Pages
+- [Storage and Persistence](Storage-and-Persistence)
+- [Admin Operations and Troubleshooting](Admin-Operations-and-Troubleshooting)
 

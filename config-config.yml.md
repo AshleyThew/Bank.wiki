@@ -1,9 +1,10 @@
-Generated with bank v4.8.4-RELEASE
+Generated with bank v5.0.8-RELEASE
 ```
 # Edit the plugin here
 Bank:
   Save:
-    # SaveType of the plugin: SQLITE, MYSQL
+    # SaveType of the plugin: SQLITE, MYSQL, MONGODB
+    # MONGODB requires the MongoDB loader plugin https://dev.bukkit.org/projects/mongodb-loader
     Type: SQLITE
     Lock:
       # Use time lock instead of traditional sql lock
@@ -63,7 +64,20 @@ Bank:
       Buy:
         # Enable buying of tabs
         Enabled: false
-        # Cost for each new tabs
+        # Cost per tab/page when buying tabs
+        # Keys are page numbers and values are prices.
+        # Example
+        # Costs:
+        #   1: 0
+        #   2: 1500
+        #   3: 4000
+        #   4: 9000
+        #   5: 15000
+        #   6: 21000
+        #   7: 30000
+        # Nearest lower key is used: with keys 1, 5, 20 then tabs 7 -> 5, tabs 15 -> 5, tabs 21 -> 20.
+        Costs: {}
+        # Legacy flat cost for each new tab if the tier list is empty
         Cost: 50
         # Maximum amount of bought tabs
         Max: 9
@@ -115,9 +129,38 @@ Bank:
     Default:
       # Enable item defaults
       Enabled: false
+    Hotbar:
+      Swap:
+        # Enable hotbar swapping
+        Enabled: true
+    Anywhere:
+      # Enable players to place items anywhere in the bank inventory
+      Enabled: false
   Pin:
     # Enable bank pin
     Enabled: true
+  Cheques:
+    # Enable bank cheques
+    Enabled: true
+    Minimum:
+      # Minimum amount for cheques
+      Amount: 1.0
+    Maximum:
+      # Maximum amount for cheques
+      Amount: 1.7976931348623157E308
+    Book:
+      # Enable cheque book item
+      Enabled: true
+      # Cost to create a cheque book
+      Cost: 50.0
+      Uses:
+        # Enable limited uses for cheque books
+        Enabled: false
+        # Number of cheques that can be created from a single cheque book before it's consumed
+        Amount: 10
+    Create:
+      # Cost to create a cheque
+      Cost: 0.0
   Exp:
     # Enable bank exp
     Enabled: true
@@ -190,6 +233,10 @@ Bank:
           # Both servers require the same seed number for this to work!
           # You can use a website like https://currentmillis.com/ to seed this number if you want payouts at certain times.
           Seed: 0
+    Transaction:
+      Max:
+        # Maximum number of exp transactions to keep in history
+        History: 100
   Money:
     # Enable bank money
     Enabled: true
@@ -229,6 +276,10 @@ Bank:
     Only: false
     # Set max money in bank
     Max: '179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00'
+    Transaction:
+      Max:
+        # Maximum number of money transactions to keep in history
+        History: 100
     Interest:
       # Enable bank money interest
       Enabled: false

@@ -1,4 +1,4 @@
-Generated with bank v4.8.4-RELEASE
+Generated with bank v5.0.8-RELEASE
 ```
 # This config file handles all inventory sizes and titles for this plugin allowing all items to be dynamically changed
 #
@@ -43,10 +43,27 @@ Bank:
     Size: 9
     Title: Bank Exp
     Permission: bank.open.exp
+    History:
+      Size: 54
+      Title: Bank Exp History
+      Permission: bank.exp.history
   Money:
     Size: 9
     Title: Bank Money
     Permission: bank.open.money
+    History:
+      Size: 54
+      Title: Bank Money History
+      Permission: bank.money.history
+  Cheque:
+    Menu:
+      Size: 9
+      Title: Bank Cheques
+      Permission: bank.open.cheques
+    Create:
+      Size: 9
+      Title: Bank Cheques
+      Permission: bank.open.cheques
   Pin:
     Menu:
       Size: 9

@@ -1,4 +1,4 @@
-Generated with bank v4.8.4-RELEASE
+Generated with bank v5.0.8-RELEASE
 ```
 # This config file handles all gui items for this plugin allowing all items to be dynamically changed
 #
@@ -155,6 +155,7 @@ Bank:
       Lore:
       - '&aSort item options'
     # Available: <used>, <available>, <total>
+    # Set Sized to true to show available slots as item amount
     Slots:
       Material: BLACK_STAINED_GLASS_PANE
       Durability: 0
@@ -166,6 +167,7 @@ Bank:
       - '&aAvailable Slots: <available>'
       - '&aTotal Slots: <total>'
       - '&aClick to buy more slots'
+      Sized: true
     # Available: <tabs>, <bought_tabs>
     Tabs:
       Material: BLACK_STAINED_GLASS_PANE
@@ -593,6 +595,14 @@ Bank:
       Name: '&bLoans'
       Lore:
       - '&aClick to take and view current loans'
+    Cheques:
+      Material: ORANGE_STAINED_GLASS_PANE
+      Durability: 0
+      Amount: 1
+      Slot: 7
+      Name: '&bCheque'
+      Lore:
+      - '&aClick to create cheques'
   Exp:
     # Available: <exp>
     Balance:
@@ -661,6 +671,81 @@ Bank:
       Name: '&bSend exp'
       Lore:
       - '&aSend exp to another player.'
+    History:
+      Open:
+        Material: LIGHT_BLUE_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 7
+        Name: '&bView Exp History'
+        Lore:
+        - '&aClick to view your exp transactions'
+      Deposit:
+        Material: GREEN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 10
+        Name: ''
+      Withdraw:
+        Material: RED_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 11
+        Name: ''
+      Send:
+        Material: CYAN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 12
+        Name: ''
+      Receive:
+        Material: GREEN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 13
+        Name: ''
+      Interest:
+        Material: YELLOW_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 14
+        Name: ''
+      Tax:
+        Material: RED_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 15
+        Name: ''
+      # .Slots: amount of transactions to show
+      # .Start: Start slot for showing history
+      List:
+        Slots: 45
+        Start: 9
+      Scroll:
+        Up:
+          Material: BLACK_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 7
+          Name: '&bScroll Up'
+          Lore:
+          - '&aScrolls up the history'
+        Down:
+          Material: BLACK_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 8
+          Name: '&bScroll Down'
+          Lore:
+          - '&aScrolls down the history'
+      Back:
+        Material: RED_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 0
+        Name: '&cBack'
+        Lore:
+        - '&cGo back'
   Money:
     # Available: <money>
     Balance:
@@ -729,6 +814,81 @@ Bank:
       Name: '&bSend money'
       Lore:
       - '&aSend money to another player.'
+    History:
+      Open:
+        Material: LIGHT_BLUE_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 7
+        Name: '&bView Money History'
+        Lore:
+        - '&aClick to view your money transactions'
+      Deposit:
+        Material: GREEN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 10
+        Name: ''
+      Withdraw:
+        Material: RED_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 11
+        Name: ''
+      Send:
+        Material: CYAN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 12
+        Name: ''
+      Receive:
+        Material: GREEN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 13
+        Name: ''
+      Interest:
+        Material: YELLOW_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 14
+        Name: ''
+      Tax:
+        Material: RED_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 15
+        Name: ''
+      # .Slots: amount of transactions to show
+      # .Start: Start slot for showing history
+      List:
+        Slots: 45
+        Start: 9
+      Scroll:
+        Up:
+          Material: BLACK_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 7
+          Name: '&bScroll Up'
+          Lore:
+          - '&aScrolls up the history'
+        Down:
+          Material: BLACK_STAINED_GLASS_PANE
+          Durability: 0
+          Amount: 1
+          Slot: 8
+          Name: '&bScroll Down'
+          Lore:
+          - '&aScrolls down the history'
+      Back:
+        Material: RED_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 0
+        Name: '&cBack'
+        Lore:
+        - '&cGo back'
   Pin:
     Blank:
       Material: BLACK_STAINED_GLASS_PANE
@@ -890,6 +1050,138 @@ Bank:
           Amount: 1
           Slot: 44
           Name: '&b<length>/4'
+  Cheque:
+    Menu:
+      # Cheque GUI Items
+      Blank:
+        Material: BLACK_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: -1
+        Name: ' '
+        Slots:
+        - 1
+        - 2
+        - 4
+        - 6
+        - 7
+        - 8
+      Back:
+        Material: RED_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 0
+        Name: '&cBack'
+        Lore:
+        - '&cGo back'
+      Create:
+        Material: GREEN_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 3
+        Name: '&aCreate Cheque'
+        Lore:
+        - '&aClick to create a new cheque'
+      # Available: <cost>
+      Book:
+        Material: BOOK
+        Durability: 0
+        Amount: 1
+        Slot: 5
+        Name: '&6Get Cheque Book'
+        Lore:
+        - '&aClick to get a cheque book'
+        - '&7Cost: <cost>'
+    Create:
+      Blank:
+        Material: BLACK_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: -1
+        Name: ' '
+        Slots:
+        - 1
+        - 3
+        - 5
+        - 7
+        - 8
+      Back:
+        Material: RED_STAINED_GLASS_PANE
+        Durability: 0
+        Amount: 1
+        Slot: 0
+        Name: '&cBack'
+        Lore:
+        - '&cGo back'
+      # Available: <amount>, <recipient>, <cost>, <total>
+      Amount:
+        Material: SUNFLOWER
+        Durability: 0
+        Amount: 1
+        Slot: 2
+        Name: '&aAmount: $<amount>'
+        Lore:
+        - '&aClick to set the amount'
+      # Available: <amount>, <recipient>, <cost>, <total>
+      Recipient:
+        Material: BOOK
+        Durability: 0
+        Amount: 1
+        Slot: 4
+        Name: '&aRecipient: <recipient>'
+        Lore:
+        - '&aClick to set the recipient'
+      # Available: <amount>, <recipient>, <cost>, <total>
+      Confirm:
+        Material: PAPER
+        Durability: 0
+        Amount: 1
+        Slot: 6
+        Name: '&aConfirm'
+        Lore:
+        - '&aClick to confirm the cheque creation'
+        - '&7Total cost: $<total>'
+    # Configure the physical cheque item that players receive
+    # Available placeholders: <amount>, <issuer>, <recipient>, <issue-date>, <cheque-id>
+    # Note: The cheque ID is stored securely and not visible in lore
+    Item:
+      Material: PAPER
+      Durability: 0
+      Amount: 1
+      Slot: -1
+      Name: '&6Bank Cheque'
+      Lore:
+      - '&7Amount: &a<amount>'
+      - '&7Issued by: &e<issuer>'
+      - '&7Made out to: &e<recipient>'
+      - '&7Issue Date: &f<issue-date>'
+      - '&7Cheque ID: &f<cheque-id>'
+      - ''
+      - '&8Right-click to redeem'
+    Book:
+      # Configure the cheque book item that players can purchase and use
+      # Variables: <uses> - remaining uses, <max-uses> - maximum uses
+      Item:
+        Material: BOOK
+        Durability: 0
+        Amount: 1
+        Slot: -1
+        Name: '&6Cheque Book'
+        Lore:
+        - '&7Right-click to open'
+        - '&7Create cheques from your bank account'
+        - '&7Uses remaining: &f<uses>/<max-uses>'
+        # Configure the cheque book item when unlimited uses are enabled (BANK_CHEQUES_BOOK_USES_ENABLED = false)
+        Unlimited:
+          Material: BOOK
+          Durability: 0
+          Amount: 1
+          Slot: -1
+          Name: '&6Cheque Book'
+          Lore:
+          - '&7Right-click to open'
+          - '&7Create cheques from your bank account'
+          - '&7Uses: &aUnlimited'
   Anvil:
     Input:
       Material: BLACK_STAINED_GLASS_PANE

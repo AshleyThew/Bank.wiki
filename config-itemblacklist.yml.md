@@ -1,4 +1,4 @@
-Generated with bank v4.8.4-RELEASE
+Generated with bank v5.0.8-RELEASE
 ```
 # Items that are blacklist are saved here
 # Use '/bank admin item blacklist' in-game

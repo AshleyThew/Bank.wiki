@@ -1,4 +1,4 @@
-Generated with bank v4.8.4-RELEASE
+Generated with bank v5.0.8-RELEASE
 ```
 Global:
   Error:
@@ -206,6 +206,19 @@ Inventory:
         Sound: ENTITY.PLAYER.LEVELUP
         Pitch: 1.0
         Volume: 1.0
+    Cheque:
+      Open:
+        Create:
+          Enabled: true
+          Sound: ENTITY.PLAYER.LEVELUP
+          Pitch: 1.0
+          Volume: 1.0
+      Buy:
+        Book:
+          Enabled: true
+          Sound: ENTITY.PLAYER.LEVELUP
+          Pitch: 1.0
+          Volume: 1.0
   Money:
     Withdraw:
       Enabled: true
@@ -266,6 +279,16 @@ Inventory:
           Sound: ENTITY.PLAYER.LEVELUP
           Pitch: 1.0
           Volume: 1.0
+      Main:
+        Enabled: true
+        Sound: ENTITY.PLAYER.LEVELUP
+        Pitch: 1.0
+        Volume: 1.0
+      Cheques:
+        Enabled: true
+        Sound: ENTITY.PLAYER.LEVELUP
+        Pitch: 1.0
+        Volume: 1.0
   Exp:
     Withdraw:
       Enabled: true

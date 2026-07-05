@@ -1,4 +1,4 @@
-Generated with bank v4.8.4-RELEASE
+Generated with bank v5.0.8-RELEASE
 ```
 # Edit additional permissions
 # Permission node parameters
@@ -61,6 +61,15 @@ Permission:
       Send:
         Permission: bank.open.exp.send
         Check: true
+  Cheque:
+    # Permission to create cheques
+    Create:
+      Permission: bank.cheque.create
+      Check: true
+    # Permission to get cheque books
+    Book:
+      Permission: bank.cheque.book
+      Check: true
   Items:
     # Permission to withdraw items from bank
     Deposit:

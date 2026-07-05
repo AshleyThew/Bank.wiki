@@ -1,4 +1,4 @@
-Generated with bank v4.8.4-RELEASE
+Generated with bank v5.0.8-RELEASE
 ```
 # Edit messages from the plugin here.
 # Use <nl> for new lines
@@ -93,6 +93,13 @@ Anvil:
     Payback:
       Set: Payback
       Amount: Payback
+  Cheque:
+    Recipient: Enter Recipient Name
+    Amount: Enter Amount
+  Message:
+    Cheque:
+      # Anvil prompt message for creating cheques
+      Create: Create Cheque - Amount Player
 Message:
   # Available: <message>
   Format: '&7[&aBank&7] <message>'
@@ -113,6 +120,9 @@ Message:
     Interest:
       # Available: <amount>
       Gained: '&aYou gained $<amount> in interest'
+    Storage:
+      # Available: <max>
+      Full: '&aYour bank money storage is full <max>'
   Exp:
     # Available: <exp>, <tax>
     Deposit: '&aYou have deposited <exp> exp to the bank.'
@@ -130,6 +140,9 @@ Message:
     Interest:
       # Available: <amount>
       Gained: '&aYou gained <amount> in exp interest'
+    Storage:
+      # Available: <max>
+      Full: '&aYour bank exp storage is full <max>'
   Permission:
     # Available: <permission>
     Requirement: '&cYou require permission: <permission> to do that.'
@@ -185,6 +198,126 @@ Message:
     # Available: <command>, <next>, <date>, <size>, <total>, <page>, <max_page>
     Footer:
     - '&6Type &c/<command> <next>&6 to read the next page.'
+  Cheque:
+    # Invalid cheque item
+    Invalid:
+      # Invalid input for cheque creation
+      Input: '&cInvalid input. Please enter valid amount.'
+      # Invalid amount format entered
+      Amount: '&cInvalid amount format.'
+      # Invalid cheque data or corrupted
+      Data: '&cInvalid cheque data.'
+    Amount:
+      Too:
+        # Amount below minimum threshold
+        Low:
+          With:
+            # Available: {amount}
+            Min: '&cMinimum cheque amount is {amount}'
+        # Amount above maximum threshold
+        High:
+          With:
+            # Available: {amount}
+            Max: '&cMaximum cheque amount is {amount}'
+    Recipient:
+      Not:
+        # Recipient player not found
+        Found: '&cPlayer not found.'
+    Insufficient:
+      # Not enough money to create cheque
+      Funds: '&cInsufficient funds.'
+    Creation:
+      # Failed to create cheque
+      Failed:
+        # Cheque creation failed but money was refunded
+        Refund: '&cFailed to create cheque - money refunded.'
+    Book:
+      Insufficient:
+        # Not enough money to buy cheque book
+        Funds: '&cInsufficient funds to purchase cheque book.'
+      # Cheque book purchased successfully
+      Purchased: '&aCheque book purchased!'
+      # Player needs a cheque book to create cheques
+      Required: '&cYou need a cheque book to create cheques.'
+      'No':
+        Uses: '&cYour cheque book has no uses remaining.'
+      # Cheque book has been consumed after last use
+      Consumed: '&eYour cheque book has been consumed after the last use.'
+    # Cheque system is disabled
+    Disabled: '&cCheques are disabled.'
+    Created:
+      # Available: {amount}, {recipient}
+      Success: '&aCreated cheque for {amount} made out to {recipient}'
+    Not:
+      # Cheque no longer exists in database
+      Exists: '&cThis cheque no longer exists or has been invalidated.'
+      For:
+        # Cheque is not made out to this player
+        You: '&cThis cheque is not made out to you.'
+    Already:
+      # Cheque has already been redeemed
+      Redeemed:
+        Or:
+          # Cheque already redeemed or invalid
+          Invalid: '&cThis cheque has already been redeemed or is no longer valid.'
+    Redeemed:
+      # Available: {amount}
+      Success: '&aSuccessfully redeemed cheque for ${amount}'
+Transaction:
+  Money:
+    # Transaction: Money deposit. Available: <amount>
+    Deposit: Deposited $<amount> to your bank.
+    # Transaction: Money withdrawal. Available: <amount>
+    Withdrawal: Withdrew $<amount> from your bank.
+    Send:
+      # Transaction: Money sent to. Available: <amount>, <name>
+      To: Sent $<amount> to <name>.
+    Receive:
+      # Transaction: Money received from. Available: <amount>, <name>
+      From: Received $<amount> from <param>.
+    # Transaction: Money interest. Available: <amount>
+    Interest: Gained $<amount> in interest.
+    # Transaction: Money tax. Available: <amount>, <desc>
+    Tax: Paid $<amount> in tax.
+  Exp:
+    # Transaction: EXP deposit. Available: <amount>
+    Deposit: Deposited <amount> exp to your bank.
+    # Transaction: EXP withdrawal. Available: <amount>
+    Withdrawal: Withdrew <amount> exp from your bank.
+    Send:
+      # Transaction: EXP sent to. Available: <amount>, <name>
+      To: Sent <amount> exp to <param>.
+    Receive:
+      # Transaction: EXP received from. Available: <amount>, <name>
+      From: Received <amount> exp from <param>.
+    # Transaction: EXP interest. Available: <amount>
+    Interest: Gained <amount> exp in interest.
+    # Transaction: EXP tax. Available: <amount>, <desc>
+    Tax: Paid <amount> exp in tax.
+Exp:
+  History:
+    Date:
+      # Date format for EXP history entries
+      Format: HH:mm MMM dd, yyyy
+    Delta:
+      # Delta format for days ago, e.g. '2d ago'. Available: <days>, <hours>, <minutes>
+      Days: <days>d ago
+      # Delta format for hours ago, e.g. '3h ago'. Available: <days>, <hours>, <minutes>
+      Hours: <hours>h ago
+      # Delta format for minutes ago, e.g. '15m ago'. Available: <days>, <hours>, <minutes>
+      Minutes: <minutes>m ago
+Money:
+  History:
+    Date:
+      # Date format for MONEY history entries
+      Format: HH:mm MMM dd, yyyy
+    Delta:
+      # Delta format for days ago, e.g. '2d ago'. Available: <days>, <hours>, <minutes>
+      Days: <days>d ago
+      # Delta format for hours ago, e.g. '3h ago'. Available: <days>, <hours>, <minutes>
+      Hours: <hours>h ago
+      # Delta format for minutes ago, e.g. '15m ago'. Available: <days>, <hours>, <minutes>
+      Minutes: <minutes>m ago
 Format:
   Thousand: K
   Million: Million
